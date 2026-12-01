@@ -69,31 +69,11 @@ public class Blinky extends Ghost {
     }
 
     private int getPelletCount(){
-        int pelletCount =0;
         if (initial){
             initial=false;
-            List<Square> toDo = new ArrayList<>();
-            Set<Square> visited = new HashSet<>();
-            toDo.add(this.getSquare());
-
-            while (!toDo.isEmpty()) {
-                Square square = toDo.remove(0);
-                Unit unit = Navigation.findUnit(Pellet.class, square);
-                if (unit != null) {
-                    assert unit.hasSquare();
-                    hasPellet.add(square);
-                    pelletCount++;
-                }
-            visited.add(square);
-            for (Direction direction : Direction.values()) {
-                Square newTarget = square.getSquareAt(direction);
-                if (!visited.contains(newTarget) && !toDo.contains(newTarget)) {
-                    toDo.add(newTarget);
-                }
-            }
+            return getInitialPelletCount();
         }
-        return pelletCount;
-        }
+        int pelletCount =0;
         hasPellet.removeIf(square ->
             Navigation.findUnit(Pellet.class, square) == null);
         for(Square square: hasPellet ){
@@ -104,7 +84,29 @@ public class Blinky extends Ghost {
         }
         return pelletCount;
     }
-
+    private int getInitialPelletCount(){
+        List<Square> toDo = new ArrayList<>();
+        Set<Square> visited = new HashSet<>();
+        toDo.add(this.getSquare());
+        int pelletCount =0;
+        while (!toDo.isEmpty()) {
+            Square square = toDo.remove(0);
+            Unit unit = Navigation.findUnit(Pellet.class, square);
+            if (unit != null) {
+                assert unit.hasSquare();
+                hasPellet.add(square);
+                pelletCount++;
+            }
+            visited.add(square);
+            for (Direction direction : Direction.values()) {
+                Square newTarget = square.getSquareAt(direction);
+                if (!visited.contains(newTarget) && !toDo.contains(newTarget)) {
+                    toDo.add(newTarget);
+                }
+            }
+        }
+        return pelletCount;
+    }
     /**
      * Creates a new "Blinky", a.k.a. "Shadow".
      *
