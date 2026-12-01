@@ -156,19 +156,27 @@ public class Blinky extends Ghost {
             visited.add(square.square);
             for (Direction direction : Direction.values()) {
                 if(!square.square.getSquareAt(direction).isAccessibleTo(this)){continue;}
-                cornerTargetSearchNode newTarget=null;
-                switch (direction){
-                    case NORTH -> newTarget= new cornerTargetSearchNode(square.square.getSquareAt(direction),square.x,square.y+1);
-                    case EAST -> newTarget= new cornerTargetSearchNode(square.square.getSquareAt(direction),square.x+1,square.y);
-                    case WEST -> newTarget= new cornerTargetSearchNode(square.square.getSquareAt(direction),square.x-1,square.y);
-                    case SOUTH -> newTarget= new cornerTargetSearchNode(square.square.getSquareAt(direction),square.x,square.y-1);
-                }
-                if (newTarget!= null && !visited.contains(newTarget.square) && !toDo.contains(newTarget)) {
+                cornerTargetSearchNode newTarget= getTargetNodeFromDirection(direction,square);
+                if (!visited.contains(newTarget.square) && !toDo.contains(newTarget)) {
                     toDo.add((newTarget));
                 }
             }
         }
             cornerTarget = currentCorner.square;
+    }
+    private cornerTargetSearchNode getTargetNodeFromDirection(Direction direction, cornerTargetSearchNode square){
+        cornerTargetSearchNode newTarget = null;
+        switch (direction){
+            case NORTH -> newTarget= new cornerTargetSearchNode(square.square.getSquareAt(direction),square.x,square.y+1);
+            case EAST -> newTarget= new cornerTargetSearchNode(square.square.getSquareAt(direction),square.x+1,square.y);
+            case WEST -> newTarget= new cornerTargetSearchNode(square.square.getSquareAt(direction),square.x-1,square.y);
+            case SOUTH -> newTarget= new cornerTargetSearchNode(square.square.getSquareAt(direction),square.x,square.y-1);
+        }
+        if(newTarget==null){
+            System.out.println("Unknow direction detected defaulting to NORTH");
+            newTarget= new cornerTargetSearchNode(square.square.getSquareAt(direction),square.x,square.y+1);
+        }
+        return newTarget;
     }
     private class cornerTargetSearchNode {
         public Square square;
