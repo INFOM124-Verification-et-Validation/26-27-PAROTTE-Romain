@@ -93,12 +93,12 @@ public class Blinky extends Ghost {
             }
         }}
         else{
+            hasPellet.removeIf(square ->
+                Navigation.findUnit(Pellet.class, square) == null);
             for(Square square: hasPellet ){
                 Unit unit = Navigation.findUnit(Pellet.class, square);
                     if(unit!=null){
                         pelletCount++;
-                    }else{
-                        hasPellet.remove(square);
                     }
             }
         }
