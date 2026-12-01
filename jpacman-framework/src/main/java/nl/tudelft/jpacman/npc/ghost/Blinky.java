@@ -145,7 +145,6 @@ public class Blinky extends Ghost {
     private void setCornerTarget(){
         List<cornerTargetSearchNode> toDo = new ArrayList<>();
         Set<Square> visited = new HashSet<>();
-
         toDo.add(new cornerTargetSearchNode(getSquare(),0,0));
         cornerTargetSearchNode currentCorner = toDo.get(0);
         while (!toDo.isEmpty()) {

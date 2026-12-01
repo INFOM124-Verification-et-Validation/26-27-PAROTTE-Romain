@@ -43,6 +43,56 @@ public class BlinkyTest {
         assertTrue(move.isPresent());
         assertEquals(Direction.WEST, move.get());
     }
+    @Test
+    void blinkyShouldGoNorth(){
+        List<String> map = Arrays.asList(
+            "###",
+            "#P#",
+            "# #",
+            "# #",
+            "# #",
+            "# #",
+            "#B#",
+            "###"
+        );
+        Level level = mapParser.parseMap(map);
+        Player pacman = playerFactory.createPacMan();
+        level.registerPlayer(pacman);
+        pacman.setDirection(Direction.WEST);
+
+        Blinky blinky = Navigation.findUnitInBoard(Blinky.class, level.getBoard());
+        assertNotNull(blinky);
+
+        Optional<Direction> move = blinky.nextAiMove();
+
+        assertTrue(move.isPresent());
+        assertEquals(Direction.NORTH, move.get());
+    }
+    @Test
+    void blinkyShouldGoSouth(){
+        List<String> map = Arrays.asList(
+            "###",
+            "#B#",
+            "# #",
+            "# #",
+            "# #",
+            "# #",
+            "#P#",
+            "###"
+        );
+        Level level = mapParser.parseMap(map);
+        Player pacman = playerFactory.createPacMan();
+        level.registerPlayer(pacman);
+        pacman.setDirection(Direction.WEST);
+
+        Blinky blinky = Navigation.findUnitInBoard(Blinky.class, level.getBoard());
+        assertNotNull(blinky);
+
+        Optional<Direction> move = blinky.nextAiMove();
+
+        assertTrue(move.isPresent());
+        assertEquals(Direction.SOUTH, move.get());
+    }
 
     // T2
     @Test
