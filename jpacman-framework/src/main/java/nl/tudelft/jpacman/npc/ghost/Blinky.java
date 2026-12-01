@@ -91,15 +91,15 @@ public class Blinky extends Ghost {
                     toDo.add(newTarget);
                 }
             }
-        }}
-        else{
-            hasPellet.removeIf(square ->
-                Navigation.findUnit(Pellet.class, square) == null);
-            for(Square square: hasPellet ){
-                Unit unit = Navigation.findUnit(Pellet.class, square);
-                    if(unit!=null){
-                        pelletCount++;
-                    }
+        }
+        return pelletCount;
+        }
+        hasPellet.removeIf(square ->
+            Navigation.findUnit(Pellet.class, square) == null);
+        for(Square square: hasPellet ){
+            Unit unit = Navigation.findUnit(Pellet.class, square);
+            if(unit!=null){
+                pelletCount++;
             }
         }
         return pelletCount;
