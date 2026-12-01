@@ -81,11 +81,9 @@ public class BlinkyTest {
         Pellet corner = Navigation.findUnitInBoard(Pellet.class, level.getBoard());
         Blinky blinky = Navigation.findUnitInBoard(Blinky.class, level.getBoard());
         assertNotNull(blinky);
-        int repeat=8;
         Optional<Direction> move;
-        while(repeat>0){
+        for(int repeat=8;repeat>0;repeat--){
          blinky.nextAiMove();
-         repeat--;
         }
         move= blinky.nextAiMove();
         assertTrue(move.isPresent());
