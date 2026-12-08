@@ -4,10 +4,13 @@ import nl.tudelft.jpacman.board.BoardFactory;
 import nl.tudelft.jpacman.board.Direction;
 import nl.tudelft.jpacman.level.*;
 import nl.tudelft.jpacman.sprite.PacManSprites;
+import nl.tudelft.jpacman.board.Square;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -23,6 +26,22 @@ public class BlinkyTest {
 
 
     // T1
+    @Test
+    void blinkyShouldBeSlow() {
+        List<String> map = Arrays.asList(
+            "###########################################################################################",
+            "#P      B  ...............................................................................#",
+            "###########################################################################################"
+        );
+        Level level = mapParser.parseMap(map);
+        Player pacman = playerFactory.createPacMan();
+        level.registerPlayer(pacman);
+        pacman.setDirection(Direction.WEST);
+
+        Blinky blinky = Navigation.findUnitInBoard(Blinky.class, level.getBoard());
+        assertNotNull(blinky);
+        assertTrue(200<=blinky.getInterval()&& blinky.getInterval()<=300);
+    }
     @Test
     void blinkyShouldChasePac() {
         List<String> map = Arrays.asList(
@@ -87,6 +106,7 @@ public class BlinkyTest {
 
         Blinky blinky = Navigation.findUnitInBoard(Blinky.class, level.getBoard());
         assertNotNull(blinky);
+        assertTrue(200<=blinky.getInterval()&& blinky.getInterval()<=300);
 
         Optional<Direction> move = blinky.nextAiMove();
 
@@ -94,6 +114,22 @@ public class BlinkyTest {
         assertEquals(Direction.SOUTH, move.get());
     }
 
+    @Test
+    void blinkyShouldBeFast() {
+        List<String> map = Arrays.asList(
+            "############",
+            "#P        B#",
+            "############"
+        );
+        Level level = mapParser.parseMap(map);
+        Player pacman = playerFactory.createPacMan();
+        level.registerPlayer(pacman);
+        pacman.setDirection(Direction.EAST);
+
+        Blinky blinky = Navigation.findUnitInBoard(Blinky.class, level.getBoard());
+        assertNotNull(blinky);
+        assertTrue(100<=blinky.getInterval()&& blinky.getInterval()<=200);
+    }
     // T2
     @Test
     void blinkyShouldNotMoveTest() {
@@ -109,12 +145,34 @@ public class BlinkyTest {
 
         Blinky blinky = Navigation.findUnitInBoard(Blinky.class, level.getBoard());
         assertNotNull(blinky);
+        assertTrue(100<=blinky.getInterval()&& blinky.getInterval()<=200);
 
         Optional<Direction> move = blinky.nextAiMove();
 
         assertTrue(move.isEmpty());
     }
 
+    @Test
+    void blinkyShouldSwitchSpeed() {
+        List<String> map = Arrays.asList(
+            "###################################",
+            "#P          B.....................#",
+            "###################################"
+        );
+
+        Level level = mapParser.parseMap(map);
+        Player pacman = playerFactory.createPacMan();
+        level.registerPlayer(pacman);
+        pacman.setDirection(Direction.EAST);
+        Pellet corner = Navigation.findUnitInBoard(Pellet.class, level.getBoard());
+        Blinky blinky = Navigation.findUnitInBoard(Blinky.class, level.getBoard());
+        assertNotNull(blinky);
+        assertTrue(200<=blinky.getInterval()&& blinky.getInterval()<=300);
+        Square pelletSquare= corner.getSquare();
+        corner.leaveSquare();
+        assertTrue(pelletSquare.getOccupants().isEmpty());
+        assertTrue(100<=blinky.getInterval() && blinky.getInterval()<=200);
+    }
     // T4
     @Test
     void blinkyShouldGetToCorner() {
@@ -131,6 +189,11 @@ public class BlinkyTest {
         Pellet corner = Navigation.findUnitInBoard(Pellet.class, level.getBoard());
         Blinky blinky = Navigation.findUnitInBoard(Blinky.class, level.getBoard());
         assertNotNull(blinky);
+        assertTrue(200<=blinky.getInterval()&& blinky.getInterval()<=300);
+        Square pelletSquare= corner.getSquare();
+        corner.leaveSquare();
+        assertTrue(pelletSquare.getOccupants().isEmpty());
+        assertTrue(100<=blinky.getInterval() && blinky.getInterval()<=200);
         Optional<Direction> move;
         for(int repeat=8;repeat>0;repeat--){
          blinky.nextAiMove();
