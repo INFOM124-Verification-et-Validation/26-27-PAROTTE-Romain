@@ -32,6 +32,17 @@ public class BlinkyTest {
             "###########################################################################################",
             "#P      B  ...............................................................................#",
             "###########################################################################################"
+        );
+        Level level = mapParser.parseMap(map);
+        Player pacman = playerFactory.createPacMan();
+        level.registerPlayer(pacman);
+        pacman.setDirection(Direction.WEST);
+
+        Blinky blinky = Navigation.findUnitInBoard(Blinky.class, level.getBoard());
+        assertNotNull(blinky);
+        assertTrue(200<=blinky.getInterval()&& blinky.getInterval()<=300);
+    }
+    @Test
     void blinkyShouldChasePac() {
         List<String> map = Arrays.asList(
             "############",
@@ -103,12 +114,24 @@ public class BlinkyTest {
         assertEquals(Direction.SOUTH, move.get());
     }
 
-    // T2
     @Test
     void blinkyShouldBeFast() {
         List<String> map = Arrays.asList(
             "############",
             "#P        B#",
+            "############"
+        );
+        Level level = mapParser.parseMap(map);
+        Player pacman = playerFactory.createPacMan();
+        level.registerPlayer(pacman);
+        pacman.setDirection(Direction.EAST);
+
+        Blinky blinky = Navigation.findUnitInBoard(Blinky.class, level.getBoard());
+        assertNotNull(blinky);
+        assertTrue(100<=blinky.getInterval()&& blinky.getInterval()<=200);
+    }
+    // T2
+    @Test
     void blinkyShouldNotMoveTest() {
         List<String> map = Arrays.asList(
             "############",
@@ -129,13 +152,29 @@ public class BlinkyTest {
         assertTrue(move.isEmpty());
     }
 
-    // T4
     @Test
     void blinkyShouldSwitchSpeed() {
         List<String> map = Arrays.asList(
             "###################################",
             "#P          B.....................#",
             "###################################"
+        );
+
+        Level level = mapParser.parseMap(map);
+        Player pacman = playerFactory.createPacMan();
+        level.registerPlayer(pacman);
+        pacman.setDirection(Direction.EAST);
+        Pellet corner = Navigation.findUnitInBoard(Pellet.class, level.getBoard());
+        Blinky blinky = Navigation.findUnitInBoard(Blinky.class, level.getBoard());
+        assertNotNull(blinky);
+        assertTrue(200<=blinky.getInterval()&& blinky.getInterval()<=300);
+        Square pelletSquare= corner.getSquare();
+        corner.leaveSquare();
+        assertTrue(pelletSquare.getOccupants().isEmpty());
+        assertTrue(100<=blinky.getInterval() && blinky.getInterval()<=200);
+    }
+    // T4
+    @Test
     void blinkyShouldGetToCorner() {
         List<String> map = Arrays.asList(
             "###############",
